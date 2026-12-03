@@ -1,6 +1,6 @@
 # SigmaOS-modem-manager
 
-Modem manager for SigmaOS inspired by Omarchy Linux
+Modem manager for SigmaOS SigmaOS-native component
 
 - **Category:** Utilities
 - **Engine:** modem_manager
