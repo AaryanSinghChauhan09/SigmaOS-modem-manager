@@ -7,7 +7,7 @@
 use sigmaos_modem_manager::{
     ApnProfile, AtChannel, AuthType, IpType, Modem, ModemManager, ModemState, SmsStatus, TtyChannel,
 };
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::process::exit;
 
 fn usage() -> ! {
@@ -15,11 +15,11 @@ fn usage() -> ! {
     exit(2);
 }
 
-fn load(path: &PathBuf) -> Result<ModemManager, String> {
+fn load(path: &Path) -> Result<ModemManager, String> {
     ModemManager::load(path).map_err(|e| e.to_string())
 }
 
-fn save(m: &ModemManager, path: &PathBuf) -> Result<(), String> {
+fn save(m: &ModemManager, path: &Path) -> Result<(), String> {
     m.save(path).map_err(|e| e.to_string())
 }
 
