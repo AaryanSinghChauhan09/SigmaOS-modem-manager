@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! SigmaOS-modem-manager — modem manager CLI.
 //!
 //! Usage: mm2 <state.json> <command> [args]
