@@ -328,7 +328,10 @@ impl ModemManager {
         if let Ok(resp) = channel.transact("AT+COPS?") {
             operator = parse_cops(&resp);
         }
-        let modem = self.modems.get_mut(id).unwrap();
+        let modem = self
+            .modems
+            .get_mut(id)
+            .ok_or_else(|| MmError::ModemNotFound(id.into()))?;
         if signal.is_some() {
             modem.signal = signal;
         }
@@ -355,7 +358,10 @@ impl ModemManager {
             return Err(MmError::ModemNotFound(id.into()));
         }
         {
-            let modem = self.modems.get_mut(id).unwrap();
+            let modem = self
+                .modems
+                .get_mut(id)
+                .ok_or_else(|| MmError::ModemNotFound(id.into()))?;
             modem.state = ModemState::Searching;
             modem.apn = Some(profile.apn.clone());
         }
@@ -369,7 +375,10 @@ impl ModemManager {
         );
         self.expect_ok(channel, &ctx)?;
         let resp = channel.transact("ATD*99***1#").map_err(MmError::At)?;
-        let modem = self.modems.get_mut(id).unwrap();
+        let modem = self
+            .modems
+            .get_mut(id)
+            .ok_or_else(|| MmError::ModemNotFound(id.into()))?;
         if has_connect(&resp) || has_ok(&resp) {
             modem.state = ModemState::Connected;
             Ok(())
@@ -384,7 +393,10 @@ impl ModemManager {
             return Err(MmError::ModemNotFound(id.into()));
         }
         let _ = channel.transact("ATH");
-        self.modems.get_mut(id).unwrap().state = ModemState::Disconnected;
+        self.modems
+            .get_mut(id)
+            .ok_or_else(|| MmError::ModemNotFound(id.into()))?
+            .state = ModemState::Disconnected;
         Ok(())
     }
 
