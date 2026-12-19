@@ -1,6 +1,6 @@
 ---
 name: sigmaos-modem-manager-maintenance
-description: Maintain SigmaOS-modem-manager (system): Modem manager with AT profiles and SMS
+description: "Maintain SigmaOS-modem-manager (system): Modem manager with AT profiles and SMS"
 ---
 
 # SigmaOS-modem-manager Maintenance & Parity Skill
