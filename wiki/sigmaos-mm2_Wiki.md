@@ -4,7 +4,7 @@ Modem manager with AT profiles and SMS
 
 ## Component contract
 
-- **Provides:** component
+- **Provides:** `sigmaos-modem-manager`
 - **Depends on:** SigmaOS-system
 - **Maturity:** Implemented
 - **Language:** rust
