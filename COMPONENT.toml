@@ -4,6 +4,7 @@ tier = 2
 stability = "beta"
 language = "rust"
 description = "Modem manager with AT profiles and SMS"
+license = "GPL-3.0-or-later"
 upstream = []
 
 [contract]
